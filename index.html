@@ -7,6 +7,26 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 入口ロック画面（閲覧用合言葉） -->
+  <div id="gate-overlay" class="gate-overlay">
+    <div class="gate-box">
+      <h2>🔐 しと鯖TRPGセッション記録帳</h2>
+      <p class="gate-desc">メンバー限定ページです。閲覧用の合言葉を入力してください。</p>
+      <form id="gate-form" class="gate-form">
+        <label for="gate-password" class="sr-only">閲覧用合言葉</label>
+        <input
+          type="password"
+          id="gate-password"
+          placeholder="合言葉を入力"
+          autocomplete="current-password"
+          required
+        >
+        <button type="submit" class="btn btn-primary">入る</button>
+      </form>
+      <p id="gate-error" class="error-text hidden">合言葉が正しくありません。</p>
+    </div>
+  </div>
+
   <div class="container">
     <header class="app-header">
       <div class="title-group">
@@ -82,10 +102,6 @@
       <hr class="divider">
 
       <div class="git-export-box">
-       <!-- <div>
-          <h3>🔄 Git公開データの更新用コード出力</h3>
-          <p class="hint-text">Web公開版へ全員分の最新データを反映させる場合は、下記ボタンでコピーし <code>app.js</code> の <code>INITIAL_SESSIONS</code> を上書きして <code>git push</code> してください。</p>
-        </div> -->
         <div class="export-buttons">
           <button type="button" id="btn-copy-js" class="btn btn-secondary">Git更新用 JS配列コードをコピー</button>
           <span id="copy-feedback" class="success-text hidden">コピーしました！</span>
