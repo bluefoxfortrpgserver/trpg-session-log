@@ -129,7 +129,7 @@ const INITIAL_SESSIONS = [
     scenario: "救済、海底より",
     gm: "マム",
     pl: "しと、るてん、もる",
-    memo: "所要時間：2.0h",
+    memo: "所要時間：4.0h",
     createdAt: 1794614700000
   }
 ];
