@@ -95,7 +95,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-10",
     date: "2026-11-14",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "かおなしさまじゃっきかく",
     gm: "にゃん",
     pl: "紫、Japanese、マム",
