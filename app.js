@@ -143,11 +143,10 @@ const AUTH_SESSION_KEY = "trpg_admin_authed_v1";
 const GATE_SESSION_KEY = "trpg_gate_unlocked_v1";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-// 入口ロック用（閲覧用）のSHA-256ハッシュ（"c#HourceJumpJump*"）
-const GATE_PASSWORD_HASH = "29699c2a6ef4f06f3e2107727d0377e4866b2747dd877f8097028191e0a6e13b";
 
-// 管理者用（登録・24時間以内削除）のSHA-256ハッシュ（"shitotrpg2026"）
-const ADMIN_PASSWORD_HASH = "e68f55be6c52e77bf3c7d1fb8376911e614e356d3d64b9ab231b31919c8e18e6";
+const GATE_PASSWORD_HASH = "e6a414d28b6910efacae18d5034ba6cd37b2cd5935f59da3f890e0384369a473";
+
+const ADMIN_PASSWORD_HASH = "d51257b9f8bcdddb493ef328961ff90b0f74d84013a3f03923eb2d6a6220a3a1";
 
 let isAdmin = false;
 
