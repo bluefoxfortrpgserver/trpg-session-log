@@ -131,7 +131,17 @@ const INITIAL_SESSIONS = [
     pl: "しと、るてん、もる",
     memo: "所要時間：2.0h",
     createdAt: 1794614700000
-  }
+  },
+  {
+  "id": "sess-1795884736046-nfan",
+  "date": "2026-11-28",
+  "system": "クトゥルフ神話TRPG (6版)",
+  "scenario": "GOOD MORNING ALL",
+  "gm": "しと",
+  "pl": "しと、しと",
+  "memo": "banana",
+  "createdAt": 1795884736046
+}
 ];
 
 // ==========================================
