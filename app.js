@@ -38,7 +38,7 @@ const INITIAL_SESSIONS = [
     system: "クトゥルフ神話TRPG (6版)",
     scenario: "近くて遠きは終着点",
     gm: "すみ",
-    pl: "ふら、にゃん、ジャパ",
+    pl: "ふら、にゃん、Japanese",
     memo: "所要時間：2.5h",
     createdAt: 1791759600000
   },
@@ -98,7 +98,7 @@ const INITIAL_SESSIONS = [
     system: "クトゥルフ神話TRPG (6版)",
     scenario: "かおなしさまじゃっきかく",
     gm: "にゃん",
-    pl: "紫、ジャパ、マム",
+    pl: "紫、Japanese、マム",
     memo: "所要時間：1.5h",
     createdAt: 1794614400000
   },
@@ -108,7 +108,7 @@ const INITIAL_SESSIONS = [
     system: "クトゥルフ神話TRPG (6版)",
     scenario: "Flower of OORT",
     gm: "マム",
-    pl: "しと、ジャパ",
+    pl: "しと、Japanese",
     memo: "所要時間：4.0h",
     createdAt: 1794614500000
   },
@@ -128,7 +128,7 @@ const INITIAL_SESSIONS = [
     system: "クトゥルフ神話TRPG (6版)",
     scenario: "救済、海底より",
     gm: "マム",
-    pl: "しと、たか、もる",
+    pl: "しと、るてん、もる",
     memo: "所要時間：2.0h",
     createdAt: 1794614700000
   }
