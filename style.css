@@ -115,12 +115,6 @@ body {
   color: var(--text-muted);
 }
 
-.auth-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 /* Cards & Panels */
 .card {
   background-color: var(--bg-card);
@@ -145,18 +139,6 @@ body {
 
 .section-header h2 {
   font-size: 1.15rem;
-}
-
-.hint-text {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.hint-text code {
-  background: var(--bg-input);
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: #c4b5fd;
 }
 
 /* Buttons */
@@ -192,22 +174,6 @@ body {
   background-color: var(--bg-hover);
 }
 
-.btn-outline {
-  border-color: var(--border-color);
-  background-color: var(--bg-card);
-}
-.btn-outline:hover {
-  border-color: var(--accent);
-}
-
-.btn-ghost {
-  color: var(--text-muted);
-}
-.btn-ghost:hover {
-  color: var(--text-main);
-  background-color: var(--bg-input);
-}
-
 .btn-danger {
   background-color: rgba(224, 82, 96, 0.15);
   color: #ff8591;
@@ -229,12 +195,6 @@ body {
   border-radius: 999px;
 }
 
-.badge-admin {
-  background-color: rgba(124, 109, 242, 0.2);
-  color: #b7adff;
-  border: 1px solid rgba(124, 109, 242, 0.4);
-}
-
 .badge-system {
   background-color: var(--bg-input);
   color: #cbd5e1;
@@ -242,21 +202,7 @@ body {
   font-weight: 500;
 }
 
-.badge-locked {
-  background-color: rgba(154, 163, 181, 0.1);
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  font-size: 0.75rem;
-}
-
 /* Forms */
-.inline-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
 .grid-form {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -332,11 +278,6 @@ select:focus {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.git-export-box h3 {
-  font-size: 0.98rem;
-  margin-bottom: 4px;
 }
 
 .export-buttons {
@@ -436,13 +377,6 @@ select:focus {
   white-space: nowrap;
 }
 
-.time-left {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--warning);
-  margin-top: 3px;
-}
-
 .empty-state {
   padding: 40px 20px;
   text-align: center;
@@ -507,7 +441,7 @@ select:focus {
 
 .card-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   padding-top: 8px;
   border-top: 1px solid var(--border-color);
