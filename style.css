@@ -100,8 +100,14 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .title-group h1 {
@@ -139,6 +145,11 @@ body {
 
 .section-header h2 {
   font-size: 1.15rem;
+}
+
+.hint-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 /* Buttons */
@@ -200,6 +211,13 @@ body {
   color: #cbd5e1;
   border: 1px solid var(--border-color);
   font-weight: 500;
+}
+
+.badge-locked {
+  background-color: rgba(154, 163, 181, 0.08);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  font-size: 0.75rem;
 }
 
 /* Forms */
