@@ -135,15 +135,21 @@ const INITIAL_SESSIONS = [
 ];
 
 // ==========================================
-// 定数・設定
+// 定数・認証ハッシュ設定（平文パスワードは記載しません）
 // ==========================================
 const STORAGE_KEY = "trpg_sessions_local_v1";
 const DELETED_IDS_KEY = "trpg_sessions_deleted_v1";
 const AUTH_SESSION_KEY = "trpg_admin_authed_v1";
+const GATE_SESSION_KEY = "trpg_gate_unlocked_v1";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+// 入口ロック用（閲覧用）のSHA-256ハッシュ（"c#HourceJumpJump*"）
+const GATE_PASSWORD_HASH = "29699c2a6ef4f06f3e2107727d0377e4866b2747dd877f8097028191e0a6e13b";
+
+// 管理者用（登録・24時間以内削除）のSHA-256ハッシュ（"shitotrpg2026"）
+const ADMIN_PASSWORD_HASH = "e68f55be6c52e77bf3c7d1fb8376911e614e356d3d64b9ab231b31919c8e18e6";
+
 let isAdmin = false;
-let targetHash = "";
 
 // ==========================================
 // SHA-256 計算（HTTPS環境 & ローカルfile://両対応）
@@ -155,11 +161,9 @@ async function sha256Hex(message) {
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
   }
-  // フォールバック（非セキュアコンテキスト用）
   return simpleSha256(message);
 }
 
-// 純JS SHA-256 実装
 function simpleSha256(ascii) {
   function rightRotate(value, amount) {
     return (value >>> amount) | (value << (32 - amount));
@@ -279,7 +283,6 @@ function getAllSessions() {
   return Array.from(map.values());
 }
 
-// 登録から24時間以内か判定
 function canDeleteSession(session) {
   if (!session.createdAt) return false;
   const elapsed = Date.now() - Number(session.createdAt);
@@ -294,9 +297,6 @@ function formatRemainingTime(createdAt) {
   return `残り ${hours}時間${minutes}分`;
 }
 
-// ==========================================
-// HTMLエスケープ
-// ==========================================
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -383,7 +383,6 @@ function renderSessions() {
 
   emptyState.classList.add("hidden");
 
-  // テーブル描画
   tbody.innerHTML = filtered
     .map(item => {
       const deletable = canDeleteSession(item);
@@ -412,7 +411,6 @@ function renderSessions() {
     })
     .join("");
 
-  // スマホカード描画
   cardsContainer.innerHTML = filtered
     .map(item => {
       const deletable = canDeleteSession(item);
@@ -478,20 +476,35 @@ function setAdminMode(active) {
 // ==========================================
 // イベントリスナー初期化
 // ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const gateOverlay = document.getElementById("gate-overlay");
+  const gateForm = document.getElementById("gate-form");
+  const gateInput = document.getElementById("gate-password");
+  const gateError = document.getElementById("gate-error");
 
-  // 今日の日付をデフォルトセット
-  //const todayStr = new Date().toISOString().split("T")[0];
-  //document.getElementById("input-date").value = todayStr;
+  function unlockGate() {
+    sessionStorage.setItem(GATE_SESSION_KEY, "1");
+    gateOverlay.classList.add("hidden");
+    gateError.classList.add("hidden");
+    gateInput.value = "";
+  }
 
-  // セッション復元
-  //if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
-  //  setAdminMode(true);
-  //} else {
- //   renderSessions();
- // }
+  if (sessionStorage.getItem(GATE_SESSION_KEY) === "1") {
+    gateOverlay.classList.add("hidden");
+  } else {
+    gateOverlay.classList.remove("hidden");
+    gateInput.focus();
+  }
 
-  document.addEventListener("DOMContentLoaded", async () => {
-  targetHash = await sha256Hex("c#HourceJumpJump*");
+  gateForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const inputHash = await sha256Hex(gateInput.value);
+    if (inputHash === GATE_PASSWORD_HASH) {
+      unlockGate();
+    } else {
+      gateError.classList.remove("hidden");
+    }
+  });
 
   const todayStr = new Date().toISOString().split("T")[0];
   document.getElementById("input-date").value = todayStr;
@@ -501,8 +514,7 @@ function setAdminMode(active) {
   } else {
     renderSessions();
   }
-  
-  // ログイン／ログアウト切替ボタン
+
   document.getElementById("btn-auth-toggle").addEventListener("click", () => {
     if (isAdmin) {
       setAdminMode(false);
@@ -521,13 +533,12 @@ function setAdminMode(active) {
     document.getElementById("admin-password").value = "";
   });
 
-  // 認証フォーム送信
   document.getElementById("auth-form").addEventListener("submit", async e => {
     e.preventDefault();
     const inputPw = document.getElementById("admin-password").value;
     const inputHash = await sha256Hex(inputPw);
 
-    if (inputHash === targetHash) {
+    if (inputHash === ADMIN_PASSWORD_HASH) {
       document.getElementById("admin-password").value = "";
       document.getElementById("auth-error").classList.add("hidden");
       setAdminMode(true);
@@ -536,7 +547,6 @@ function setAdminMode(active) {
     }
   });
 
-  // 新規セッション登録
   document.getElementById("session-form").addEventListener("submit", e => {
     e.preventDefault();
     if (!isAdmin) return;
@@ -556,7 +566,6 @@ function setAdminMode(active) {
     localList.push(newSession);
     saveLocalSessions(localList);
 
-    // フォームリセット（日付とシステムは連続入力しやすいよう維持）
     document.getElementById("input-scenario").value = "";
     document.getElementById("input-pl").value = "";
     document.getElementById("input-memo").value = "";
@@ -564,7 +573,6 @@ function setAdminMode(active) {
     renderSessions();
   });
 
-  // 削除ボタン（イベント委譲）
   document.body.addEventListener("click", e => {
     const btn = e.target.closest("[data-delete-id]");
     if (!btn || !isAdmin) return;
@@ -583,7 +591,6 @@ function setAdminMode(active) {
       return;
     }
 
-    // localStorageから除去 & INITIAL_SESSIONS由来の場合に備え削除IDリストにも記録
     const updatedLocal = getLocalSessions().filter(s => s.id !== id);
     saveLocalSessions(updatedLocal);
 
@@ -596,7 +603,6 @@ function setAdminMode(active) {
     renderSessions();
   });
 
-  // Git更新用 JS配列コードコピー
   document.getElementById("btn-copy-js").addEventListener("click", async () => {
     const latestAll = getAllSessions().sort((a, b) => a.date.localeCompare(b.date));
     const exportCode = `const INITIAL_SESSIONS = ${JSON.stringify(latestAll, null, 2)};`;
@@ -611,11 +617,9 @@ function setAdminMode(active) {
     }
   });
 
-  // 検索・フィルター
   document.getElementById("filter-keyword").addEventListener("input", renderSessions);
   document.getElementById("filter-system").addEventListener("change", renderSessions);
   document.getElementById("filter-sort").addEventListener("change", renderSessions);
 
-  // 1分ごとに残り時間と削除可否を再評価
   setInterval(renderSessions, 60 * 1000);
 });
