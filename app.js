@@ -5,7 +5,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-1",
     date: "2026-09-25",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "不完全なる図書館",
     gm: "すみ",
     pl: "しと",
@@ -25,7 +25,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-3",
     date: "2026-10-07",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "近くて遠きは終着点",
     gm: "すみ",
     pl: "よっしー、紫、しと",
@@ -35,7 +35,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-4",
     date: "2026-10-12",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "近くて遠きは終着点",
     gm: "すみ",
     pl: "ふら、にゃん、Japanese",
@@ -45,7 +45,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-5",
     date: "2026-10-16",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "帰るの子は変える",
     gm: "にゃん",
     pl: "すみ、よっしー、ふら、しと",
@@ -55,7 +55,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-6",
     date: "2026-11-04",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "留守番番るすばんつがい",
     gm: "すみ",
     pl: "ふら、テッド",
@@ -65,7 +65,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-7",
     date: "2026-11-09",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "不完全なる図書館",
     gm: "しと",
     pl: "もる",
@@ -85,7 +85,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-9",
     date: "2026-11-14",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "不完全なる図書館",
     gm: "しと",
     pl: "マム",
@@ -105,7 +105,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-11",
     date: "2026-11-14",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "Flower of OORT",
     gm: "マム",
     pl: "しと、Japanese",
@@ -115,7 +115,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-12",
     date: "2026-11-26",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "ソトナルビガク",
     gm: "マム",
     pl: "しと、もる",
@@ -125,7 +125,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-13",
     date: "2026-11-28",
-    system: "クトゥルフ神話TRPG (6版)",
+    system: "CoC(6版)",
     scenario: "救済、海底より",
     gm: "マム",
     pl: "しと、るてん、もる",
