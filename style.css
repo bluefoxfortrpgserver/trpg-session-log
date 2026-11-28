@@ -49,6 +49,50 @@ body {
   clip: rect(0, 0, 0, 0);
 }
 
+/* Gate Lock Screen */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(12, 14, 20, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.gate-box {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.gate-box h2 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.gate-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.gate-form {
+  display: flex;
+  gap: 8px;
+}
+
+.gate-form input {
+  flex: 1;
+}
+
 /* Header */
 .app-header {
   display: flex;
