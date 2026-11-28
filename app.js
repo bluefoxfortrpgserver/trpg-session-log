@@ -15,7 +15,7 @@ const INITIAL_SESSIONS = [
   {
     id: "sheet-2",
     date: "2026-10-07",
-    system: "エモクロアTRPG",
+    system: "エモクロア",
     scenario: "超推理！トッテツケ探偵社 トテタン",
     gm: "ふら",
     pl: "すみ、よっしー、テッド",
