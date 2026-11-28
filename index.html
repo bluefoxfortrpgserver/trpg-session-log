@@ -33,12 +33,18 @@
         <h1>🎲 しと鯖TRPGセッション記録帳</h1>
         <p class="subtitle">卓の実施実績・シナリオアーカイブ</p>
       </div>
+      <div class="header-actions">
+        <button type="button" id="btn-toggle-register" class="btn btn-primary" aria-expanded="false" aria-controls="register-drawer">
+          📝 新規セッション登録
+        </button>
+      </div>
     </header>
 
-    <!-- 新規登録＆Git共有パネル -->
-    <section id="admin-panel" class="card admin-panel">
+    <!-- 折りたたみ式：新規登録＆Git共有パネル -->
+    <section id="register-drawer" class="card admin-panel hidden">
       <div class="section-header">
         <h2>📝 新規セッション登録</h2>
+        <span class="hint-text">※未反映の追加分のみ削除できます</span>
       </div>
       <form id="session-form" class="grid-form">
         <div class="form-group">
