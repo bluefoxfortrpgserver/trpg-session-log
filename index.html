@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRPG セッション記録帳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="title-group">
+        <h1>🎲 TRPG セッション記録帳</h1>
+        <p class="subtitle">卓の実施実績・シナリオアーカイブ</p>
+      </div>
+      <div class="auth-controls">
+        <span id="admin-badge" class="badge badge-admin hidden">管理者モード中</span>
+        <button id="btn-auth-toggle" class="btn btn-outline">管理者ログイン</button>
+      </div>
+    </header>
+
+    <!-- 管理者認証パネル -->
+    <section id="auth-panel" class="card auth-panel hidden">
+      <form id="auth-form" class="inline-form">
+        <label for="admin-password" class="sr-only">管理者パスワード</label>
+        <input type="password" id="admin-password" placeholder="管理者パスワードを入力" required autocomplete="current-password">
+        <button type="submit" class="btn btn-primary">認証</button>
+        <button type="button" id="btn-auth-cancel" class="btn btn-ghost">キャンセル</button>
+      </form>
+      <p id="auth-error" class="error-text hidden">パスワードが正しくありません。</p>
+    </section>
+
+    <!-- 管理者専用：新規登録＆Git共有パネル -->
+    <section id="admin-panel" class="card admin-panel hidden">
+      <div class="section-header">
+        <h2>📝 新規セッション登録</h2>
+        <span class="hint-text">※登録から24時間以内のみ削除可能です</span>
+      </div>
+      <form id="session-form" class="grid-form">
+        <div class="form-group">
+          <label for="input-date">実施日 <span class="required">*</span></label>
+          <input type="date" id="input-date" required>
+        </div>
+        <div class="form-group">
+          <label for="input-system">システム <span class="required">*</span></label>
+          <select id="input-system" required>
+            <option value="">選択してください</option>
+            <option value="クトゥルフ神話TRPG (6版)">クトゥルフ神話TRPG (6版)</option>
+            <option value="新クトゥルフ神話TRPG (7版)">新クトゥルフ神話TRPG (7版)</option>
+            <option value="エモクロアTRPG">エモクロアTRPG</option>
+            <option value="ソード・ワールド2.5">ソード・ワールド2.5</option>
+            <option value="ダブルクロス The 3rd Edition">ダブルクロス The 3rd Edition</option>
+            <option value="インセイン">インセイン</option>
+            <option value="シノビガミ">シノビガミ</option>
+            <option value="マギカロギア">マギカロギア</option>
+            <option value="スタリィドール">スタリィドール</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <div class="form-group span-2">
+          <label for="input-scenario">シナリオ名 <span class="required">*</span></label>
+          <input type="text" id="input-scenario" placeholder="例：毒入りスープ" required>
+        </div>
+        <div class="form-group">
+          <label for="input-gm">GM / KP <span class="required">*</span></label>
+          <input type="text" id="input-gm" placeholder="例：佐藤" required>
+        </div>
+        <div class="form-group">
+          <label for="input-pl">PL（カンマ・読点区切り） <span class="required">*</span></label>
+          <input type="text" id="input-pl" placeholder="例：鈴木、高橋、田中" required>
+        </div>
+        <div class="form-group span-2">
+          <label for="input-memo">メモ・備考</label>
+          <input type="text" id="input-memo" placeholder="例：生還 / キャンペーン第1話など">
+        </div>
+        <div class="form-actions span-2">
+          <button type="submit" class="btn btn-primary">実績を登録する</button>
+        </div>
+      </form>
+
+      <hr class="divider">
+
+      <div class="git-export-box">
+        <div>
+          <h3>🔄 Git公開データの更新用コード出力</h3>
+          <p class="hint-text">Web公開版へ全員分の最新データを反映させる場合は、下記ボタンでコピーし <code>app.js</code> の <code>INITIAL_SESSIONS</code> を上書きして <code>git push</code> してください。</p>
+        </div>
+        <div class="export-buttons">
+          <button type="button" id="btn-copy-js" class="btn btn-secondary">Git更新用 JS配列コードをコピー</button>
+          <span id="copy-feedback" class="success-text hidden">コピーしました！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 統計サマリー -->
+    <section class="stats-bar" id="stats-bar">
+      <!-- JSで動的生成 -->
+    </section>
+
+    <!-- フィルター＆検索バー -->
+    <section class="card filter-bar">
+      <div class="filter-group search-box">
+        <input type="text" id="filter-keyword" placeholder="シナリオ名・GM・PL・メモで検索...">
+      </div>
+      <div class="filter-group">
+        <select id="filter-system">
+          <option value="">すべてのシステム</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="filter-sort">
+          <option value="desc">実施日が新しい順</option>
+          <option value="asc">実施日が古い順</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 一覧表示（PC用テーブル） -->
+    <section class="card table-wrapper">
+      <table class="session-table">
+        <thead>
+          <tr>
+            <th class="col-date">実施日</th>
+            <th class="col-system">システム</th>
+            <th class="col-scenario">シナリオ名</th>
+            <th class="col-gm">GM / KP</th>
+            <th class="col-pl">PL</th>
+            <th class="col-memo">メモ</th>
+            <th class="col-action admin-only hidden">操作</th>
+          </tr>
+        </thead>
+        <tbody id="session-tbody">
+          <!-- JSで動的生成 -->
+        </tbody>
+      </table>
+      <div id="empty-state" class="empty-state hidden">
+        該当するセッション記録が見つかりませんでした。
+      </div>
+    </section>
+
+    <!-- 一覧表示（スマホ用カードリスト） -->
+    <section id="session-cards" class="session-cards">
+      <!-- JSで動的生成 -->
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
