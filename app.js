@@ -478,9 +478,6 @@ function setAdminMode(active) {
 // ==========================================
 // イベントリスナー初期化
 // ==========================================
-//document.addEventListener("DOMContentLoaded", async () => {
-  // パスワードの正確なハッシュ値を動的計算して保持
-  //const targetHash = await sha256Hex("c#HourceJumpJump*");
 
   // 今日の日付をデフォルトセット
   //const todayStr = new Date().toISOString().split("T")[0];
