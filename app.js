@@ -129,25 +129,20 @@ const INITIAL_SESSIONS = [
     scenario: "救済、海底より",
     gm: "マム",
     pl: "しと、るてん、もる",
-    memo: "所要時間：4.0h",
+    memo: "所要時間：2.0h",
     createdAt: 1794614700000
   }
 ];
 
 // ==========================================
-// 定数・認証ハッシュ設定（平文パスワードは記載しません）
+// 定数・認証ハッシュ設定
 // ==========================================
 const STORAGE_KEY = "trpg_sessions_local_v1";
 const DELETED_IDS_KEY = "trpg_sessions_deleted_v1";
-const AUTH_SESSION_KEY = "trpg_admin_authed_v1";
 const GATE_SESSION_KEY = "trpg_gate_unlocked_v1";
-const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+// 入口ロック用（閲覧用）のSHA-256ハッシュ
 const GATE_PASSWORD_HASH = "54280b5c2a48d0220632ad68fc7a35a55e378ad8083fe200123a693826462e4b";
-
-const ADMIN_PASSWORD_HASH = "02aa5ace514a274e8da64c0c109415293d708e3d469720aad07a1a10e737954c";
-
-let isAdmin = false;
 
 // ==========================================
 // SHA-256 計算（HTTPS環境 & ローカルfile://両対応）
@@ -281,20 +276,6 @@ function getAllSessions() {
   return Array.from(map.values());
 }
 
-function canDeleteSession(session) {
-  if (!session.createdAt) return false;
-  const elapsed = Date.now() - Number(session.createdAt);
-  return elapsed >= 0 && elapsed < ONE_DAY_MS;
-}
-
-function formatRemainingTime(createdAt) {
-  const remainingMs = ONE_DAY_MS - (Date.now() - Number(createdAt));
-  if (remainingMs <= 0) return "";
-  const hours = Math.floor(remainingMs / (1000 * 60 * 60));
-  const minutes = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
-  return `残り ${hours}時間${minutes}分`;
-}
-
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -382,93 +363,40 @@ function renderSessions() {
   emptyState.classList.add("hidden");
 
   tbody.innerHTML = filtered
-    .map(item => {
-      const deletable = canDeleteSession(item);
-      const actionHtml = isAdmin
-        ? `<td class="action-cell">
-            ${
-              deletable
-                ? `<button type="button" class="btn btn-danger" data-delete-id="${escapeHtml(item.id)}">削除</button>
-                   <span class="time-left">${formatRemainingTime(item.createdAt)}</span>`
-                : `<span class="badge badge-locked">ロック済</span>`
-            }
-          </td>`
-        : "";
-
-      return `
-        <tr>
-          <td class="col-date">${escapeHtml(item.date)}</td>
-          <td><span class="badge badge-system">${escapeHtml(item.system)}</span></td>
-          <td class="col-scenario">${escapeHtml(item.scenario)}</td>
-          <td>${escapeHtml(item.gm)}</td>
-          <td>${escapeHtml(item.pl)}</td>
-          <td class="col-memo">${escapeHtml(item.memo || "—")}</td>
-          ${actionHtml}
-        </tr>
-      `;
-    })
+    .map(item => `
+      <tr>
+        <td class="col-date">${escapeHtml(item.date)}</td>
+        <td><span class="badge badge-system">${escapeHtml(item.system)}</span></td>
+        <td class="col-scenario">${escapeHtml(item.scenario)}</td>
+        <td>${escapeHtml(item.gm)}</td>
+        <td>${escapeHtml(item.pl)}</td>
+        <td class="col-memo">${escapeHtml(item.memo || "—")}</td>
+        <td class="action-cell">
+          <button type="button" class="btn btn-danger" data-delete-id="${escapeHtml(item.id)}">削除</button>
+        </td>
+      </tr>
+    `)
     .join("");
 
   cardsContainer.innerHTML = filtered
-    .map(item => {
-      const deletable = canDeleteSession(item);
-      const adminFooter = isAdmin
-        ? `<div class="card-footer">
-            ${
-              deletable
-                ? `<span class="time-left">${formatRemainingTime(item.createdAt)}</span>
-                   <button type="button" class="btn btn-danger" data-delete-id="${escapeHtml(item.id)}">削除</button>`
-                : `<span class="badge badge-locked">24時間経過（削除不可）</span>`
-            }
-          </div>`
-        : "";
-
-      return `
-        <article class="session-card-item">
-          <div class="card-top">
-            <span class="card-date">${escapeHtml(item.date)}</span>
-            <span class="badge badge-system">${escapeHtml(item.system)}</span>
-          </div>
-          <div class="card-title">${escapeHtml(item.scenario)}</div>
-          <div class="card-meta">
-            <div><span>GM：</span>${escapeHtml(item.gm)}</div>
-            <div><span>PL：</span>${escapeHtml(item.pl)}</div>
-          </div>
-          ${item.memo ? `<div class="card-memo">${escapeHtml(item.memo)}</div>` : ""}
-          ${adminFooter}
-        </article>
-      `;
-    })
+    .map(item => `
+      <article class="session-card-item">
+        <div class="card-top">
+          <span class="card-date">${escapeHtml(item.date)}</span>
+          <span class="badge badge-system">${escapeHtml(item.system)}</span>
+        </div>
+        <div class="card-title">${escapeHtml(item.scenario)}</div>
+        <div class="card-meta">
+          <div><span>GM：</span>${escapeHtml(item.gm)}</div>
+          <div><span>PL：</span>${escapeHtml(item.pl)}</div>
+        </div>
+        ${item.memo ? `<div class="card-memo">${escapeHtml(item.memo)}</div>` : ""}
+        <div class="card-footer">
+          <button type="button" class="btn btn-danger" data-delete-id="${escapeHtml(item.id)}">削除</button>
+        </div>
+      </article>
+    `)
     .join("");
-}
-
-// ==========================================
-// 管理者認証UI制御
-// ==========================================
-function setAdminMode(active) {
-  isAdmin = active;
-  const adminBadge = document.getElementById("admin-badge");
-  const adminPanel = document.getElementById("admin-panel");
-  const authPanel = document.getElementById("auth-panel");
-  const btnToggle = document.getElementById("btn-auth-toggle");
-  const adminCols = document.querySelectorAll(".admin-only");
-
-  if (active) {
-    sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-    adminBadge.classList.remove("hidden");
-    adminPanel.classList.remove("hidden");
-    authPanel.classList.add("hidden");
-    btnToggle.textContent = "ログアウト";
-    adminCols.forEach(el => el.classList.remove("hidden"));
-  } else {
-    sessionStorage.removeItem(AUTH_SESSION_KEY);
-    adminBadge.classList.add("hidden");
-    adminPanel.classList.add("hidden");
-    btnToggle.textContent = "管理者ログイン";
-    adminCols.forEach(el => el.classList.add("hidden"));
-  }
-
-  renderSessions();
 }
 
 // ==========================================
@@ -507,47 +435,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const todayStr = new Date().toISOString().split("T")[0];
   document.getElementById("input-date").value = todayStr;
 
-  if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
-    setAdminMode(true);
-  } else {
-    renderSessions();
-  }
-
-  document.getElementById("btn-auth-toggle").addEventListener("click", () => {
-    if (isAdmin) {
-      setAdminMode(false);
-    } else {
-      const authPanel = document.getElementById("auth-panel");
-      authPanel.classList.toggle("hidden");
-      document.getElementById("auth-error").classList.add("hidden");
-      if (!authPanel.classList.contains("hidden")) {
-        document.getElementById("admin-password").focus();
-      }
-    }
-  });
-
-  document.getElementById("btn-auth-cancel").addEventListener("click", () => {
-    document.getElementById("auth-panel").classList.add("hidden");
-    document.getElementById("admin-password").value = "";
-  });
-
-  document.getElementById("auth-form").addEventListener("submit", async e => {
-    e.preventDefault();
-    const inputPw = document.getElementById("admin-password").value;
-    const inputHash = await sha256Hex(inputPw);
-
-    if (inputHash === ADMIN_PASSWORD_HASH) {
-      document.getElementById("admin-password").value = "";
-      document.getElementById("auth-error").classList.add("hidden");
-      setAdminMode(true);
-    } else {
-      document.getElementById("auth-error").classList.remove("hidden");
-    }
-  });
+  renderSessions();
 
   document.getElementById("session-form").addEventListener("submit", e => {
     e.preventDefault();
-    if (!isAdmin) return;
 
     const newSession = {
       id: "sess-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
@@ -573,17 +464,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.body.addEventListener("click", e => {
     const btn = e.target.closest("[data-delete-id]");
-    if (!btn || !isAdmin) return;
+    if (!btn) return;
 
     const id = btn.getAttribute("data-delete-id");
     const target = getAllSessions().find(s => s.id === id);
     if (!target) return;
-
-    if (!canDeleteSession(target)) {
-      alert("登録から24時間を過ぎているため、このデータは削除できません。");
-      renderSessions();
-      return;
-    }
 
     if (!confirm(`「${target.scenario}」（${target.date}）を削除しますか？`)) {
       return;
@@ -631,6 +516,4 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("filter-keyword").addEventListener("input", renderSessions);
   document.getElementById("filter-system").addEventListener("change", renderSessions);
   document.getElementById("filter-sort").addEventListener("change", renderSessions);
-
-  setInterval(renderSessions, 60 * 1000);
 });
