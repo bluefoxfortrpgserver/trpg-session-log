@@ -33,28 +33,12 @@
         <h1>🎲 しと鯖TRPGセッション記録帳</h1>
         <p class="subtitle">卓の実施実績・シナリオアーカイブ</p>
       </div>
-      <div class="auth-controls">
-        <span id="admin-badge" class="badge badge-admin hidden">管理者モード中</span>
-        <button id="btn-auth-toggle" class="btn btn-outline">管理者ログイン</button>
-      </div>
     </header>
 
-    <!-- 管理者認証パネル -->
-    <section id="auth-panel" class="card auth-panel hidden">
-      <form id="auth-form" class="inline-form">
-        <label for="admin-password" class="sr-only">管理者パスワード</label>
-        <input type="password" id="admin-password" placeholder="管理者パスワードを入力" required autocomplete="current-password">
-        <button type="submit" class="btn btn-primary">認証</button>
-        <button type="button" id="btn-auth-cancel" class="btn btn-ghost">キャンセル</button>
-      </form>
-      <p id="auth-error" class="error-text hidden">パスワードが正しくありません。</p>
-    </section>
-
-    <!-- 管理者専用：新規登録＆Git共有パネル -->
-    <section id="admin-panel" class="card admin-panel hidden">
+    <!-- 新規登録＆Git共有パネル -->
+    <section id="admin-panel" class="card admin-panel">
       <div class="section-header">
         <h2>📝 新規セッション登録</h2>
-        <span class="hint-text">※登録から24時間以内のみ削除可能です</span>
       </div>
       <form id="session-form" class="grid-form">
         <div class="form-group">
@@ -143,7 +127,7 @@
             <th class="col-gm">GM / KP</th>
             <th class="col-pl">PL</th>
             <th class="col-memo">メモ</th>
-            <th class="col-action admin-only hidden">操作</th>
+            <th class="col-action">操作</th>
           </tr>
         </thead>
         <tbody id="session-tbody">
