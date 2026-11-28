@@ -47,14 +47,13 @@ const INITIAL_SESSIONS = [
 // ==========================================
 // 定数・設定
 // ==========================================
-// パスワード "c#HourceJumpJump*" の SHA-256 ハッシュ値
-const ADMIN_PASSWORD_HASH = "e69f482b6f7a8b0f0a4f1b4d8e5f9c1d3e7a2b4c6d8e0f1a2b3c4d5e6f7a8b9c";
 const STORAGE_KEY = "trpg_sessions_local_v1";
 const DELETED_IDS_KEY = "trpg_sessions_deleted_v1";
 const AUTH_SESSION_KEY = "trpg_admin_authed_v1";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 let isAdmin = false;
+let targetHash = "";
 
 // ==========================================
 // SHA-256 計算（HTTPS環境 & ローカルfile://両対応）
@@ -389,21 +388,33 @@ function setAdminMode(active) {
 // ==========================================
 // イベントリスナー初期化
 // ==========================================
-document.addEventListener("DOMContentLoaded", async () => {
+//document.addEventListener("DOMContentLoaded", async () => {
   // パスワード "c#HourceJumpJump*" の正確なハッシュ値を動的計算して保持
-  const targetHash = await sha256Hex("c#HourceJumpJump*");
+  //const targetHash = await sha256Hex("c#HourceJumpJump*");
 
   // 今日の日付をデフォルトセット
+  //const todayStr = new Date().toISOString().split("T")[0];
+  //document.getElementById("input-date").value = todayStr;
+
+  // セッション復元
+  //if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
+  //  setAdminMode(true);
+  //} else {
+ //   renderSessions();
+ // }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+  targetHash = await sha256Hex("c#HourceJumpJump*");
+
   const todayStr = new Date().toISOString().split("T")[0];
   document.getElementById("input-date").value = todayStr;
 
-  // セッション復元
   if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
     setAdminMode(true);
   } else {
     renderSessions();
   }
-
+  
   // ログイン／ログアウト切替ボタン
   document.getElementById("btn-auth-toggle").addEventListener("click", () => {
     if (isAdmin) {
