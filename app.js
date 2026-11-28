@@ -143,7 +143,6 @@ const AUTH_SESSION_KEY = "trpg_admin_authed_v1";
 const GATE_SESSION_KEY = "trpg_gate_unlocked_v1";
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-
 const GATE_PASSWORD_HASH = "54280b5c2a48d0220632ad68fc7a35a55e378ad8083fe200123a693826462e4b";
 
 const ADMIN_PASSWORD_HASH = "02aa5ace514a274e8da64c0c109415293d708e3d469720aad07a1a10e737954c";
@@ -602,17 +601,30 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSessions();
   });
 
+  // Git更新用 JS配列コードコピー（新規追加分のみ出力）
   document.getElementById("btn-copy-js").addEventListener("click", async () => {
-    const latestAll = getAllSessions().sort((a, b) => a.date.localeCompare(b.date));
-    const exportCode = `const INITIAL_SESSIONS = ${JSON.stringify(latestAll, null, 2)};`;
+    const deletedIds = new Set(getDeletedIds());
+    const addedSessions = getLocalSessions()
+      .filter(item => !deletedIds.has(item.id))
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    if (addedSessions.length === 0) {
+      alert("コピーできる新規追加データはありません。");
+      return;
+    }
+
+    const exportCode = addedSessions
+      .map(item => JSON.stringify(item, null, 2))
+      .join(",\n");
 
     try {
       await navigator.clipboard.writeText(exportCode);
       const feedback = document.getElementById("copy-feedback");
+      feedback.textContent = `新規分 ${addedSessions.length}件 をコピーしました！`;
       feedback.classList.remove("hidden");
       setTimeout(() => feedback.classList.add("hidden"), 3000);
     } catch {
-      prompt("以下のコードをコピーして app.js の INITIAL_SESSIONS を上書きしてください：", exportCode);
+      prompt("以下の新規追加コードをコピーして INITIAL_SESSIONS に追記してください：", exportCode);
     }
   });
 
