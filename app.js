@@ -141,7 +141,7 @@ const STORAGE_KEY = "trpg_sessions_local_v1";
 const GATE_SESSION_KEY = "trpg_gate_unlocked_v1";
 
 // コンソールで計算した64桁のSHA-256ハッシュに置き換えてください
-const GATE_PASSWORD_HASH = "54280b5c2a48d0220632ad68fc7a35a55e378ad8083fe200123a693826462e4b";
+const GATE_PASSWORD_HASH = "LXxxhonxjftTg10AHl3HjdsdO57ryoDi+GNa0z3uzYY=";
 
 // ソースに正式反映済みのID一覧（削除不可）
 const INITIAL_SESSION_IDS = new Set(INITIAL_SESSIONS.map(item => item.id));
