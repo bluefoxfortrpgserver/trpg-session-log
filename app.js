@@ -78,7 +78,7 @@ const INITIAL_SESSIONS = [
     system: "マーダーミステリー",
     scenario: "狂気山脈 陰謀の分水嶺",
     gm: "すみ",
-    pl: "よっしー、テッド、ジャパ、おもち、しと",
+    pl: "よっしー、テッド、Japanese、おもち、しと",
     memo: "所要時間：4.5h",
     createdAt: 1794524400000
   },
@@ -104,7 +104,7 @@ const INITIAL_SESSIONS = [
   },
   {
     id: "sheet-11",
-    date: "2026-11-14",
+    date: "2026-11-16",
     system: "CoC(6版)",
     scenario: "Flower of OORT",
     gm: "マム",
