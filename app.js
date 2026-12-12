@@ -141,6 +141,16 @@ const INITIAL_SESSIONS = [
   "pl": "よっしー、もる、マム",
   "memo": "3.5h",
   "createdAt": 1795968242384
+},
+{
+  "id": "sess-1797081652386-6no1",
+  "date": "2026-12-11",
+  "system": "CoC(6版)",
+  "scenario": "愛呼び、愛返り。",
+  "gm": "マム",
+  "pl": "よっしー、ジャパ、コメコパ",
+  "memo": "",
+  "createdAt": 1797081652386
 }
 ];
 
