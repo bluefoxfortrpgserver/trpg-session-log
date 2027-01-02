@@ -181,6 +181,16 @@ const INITIAL_SESSIONS = [
   "pl": "Japanese、よっしー",
   "memo": "",
   "createdAt": 1798348297940
+},
+  {
+  "id": "sess-1798896594829-8g4q",
+  "date": "2027-01-02",
+  "system": "CoC(6版)",
+  "scenario": "異界の笛",
+  "gm": "マム",
+  "pl": "よっしー、しと",
+  "memo": "7.0h",
+  "createdAt": 1798896594829
 }
   
 ];
